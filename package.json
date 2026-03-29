@@ -24,9 +24,9 @@
   ],
   "preferences": [
     {
-      "name": "cookies",
-      "title": "Cookies",
-      "description": "Paste your full cookie string from the browser (zenmux.ai)",
+      "name": "managementApiKey",
+      "title": "Management API Key",
+      "description": "Paste your ZenMux Management API Key from the ZenMux Console",
       "type": "password",
       "required": true
     }

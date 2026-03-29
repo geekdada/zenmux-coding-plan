@@ -1,36 +1,41 @@
 export interface Preferences {
-  cookies: string;
+  managementApiKey: string;
 }
 
-export interface UsageItem {
-  tierCode: string;
-  periodType: string;
-  periodDuration: number;
-  cycleStartTime: string;
-  cycleEndTime: string;
-  usedRate: number;
-  quotaStatus: string;
-  status: string;
-  ext: Record<string, unknown>;
+export interface SubscriptionPlan {
+  tier: string;
+  amount_usd: number;
+  interval: string;
+  expires_at: string;
 }
 
-export interface UsageResponse {
+export interface RollingQuota {
+  usage_percentage: number;
+  resets_at: string | null;
+  max_flows: number;
+  used_flows: number;
+  remaining_flows: number;
+  used_value_usd: number;
+  max_value_usd: number;
+}
+
+export interface MonthlyQuota {
+  max_flows: number;
+  max_value_usd: number;
+}
+
+export interface SubscriptionDetail {
+  plan: SubscriptionPlan;
+  currency: string;
+  base_usd_per_flow: number;
+  effective_usd_per_flow: number;
+  account_status: string;
+  quota_5_hour: RollingQuota;
+  quota_7_day: RollingQuota;
+  quota_monthly: MonthlyQuota;
+}
+
+export interface SubscriptionDetailResponse {
   success: boolean;
-  data: UsageItem[];
-}
-
-export interface Subscription {
-  price: number;
-  startedAt: string;
-  expiredAt: string;
-  status: string;
-  planKey: string;
-  period_quota: number;
-  name: string;
-  desc: string;
-}
-
-export interface SubscriptionResponse {
-  success: boolean;
-  data: Subscription;
+  data: SubscriptionDetail;
 }

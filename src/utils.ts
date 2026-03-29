@@ -1,26 +1,41 @@
 import { Color } from "@raycast/api";
 
-export function extractCtoken(cookies: string): string {
-  const match = cookies.match(/ctoken=([^;]+)/);
-  if (!match) {
-    throw new Error("ctoken not found in cookies");
+export function formatDateTime(value: string | null): string {
+  if (!value) return "N/A";
+
+  const date = new Date(value);
+  if (Number.isNaN(date.getTime())) {
+    return value;
   }
-  return match[1];
+
+  return date.toLocaleString();
 }
 
-export function formatPeriodLabel(periodType: string): string {
-  switch (periodType) {
-    case "week":
-      return "Weekly Usage";
-    case "hour_5":
-      return "5-Hour Usage";
-    default:
-      return periodType;
-  }
+export function formatPercentage(value: number): string {
+  return `${(value * 100).toFixed(2)}%`;
 }
 
-export function formatTimeRemaining(endTime: string): string {
+export function formatNumber(value: number): string {
+  return new Intl.NumberFormat(undefined, {
+    maximumFractionDigits: 2,
+  }).format(value);
+}
+
+export function formatUsd(value: number, maximumFractionDigits = 2): string {
+  return new Intl.NumberFormat(undefined, {
+    style: "currency",
+    currency: "USD",
+    minimumFractionDigits: value >= 1 ? 2 : 0,
+    maximumFractionDigits,
+  }).format(value);
+}
+
+export function formatTimeRemaining(endTime: string | null): string {
+  if (!endTime) return "N/A";
+
   const end = new Date(endTime).getTime();
+  if (Number.isNaN(end)) return "Unknown";
+
   const now = Date.now();
   const diff = end - now;
 
@@ -46,4 +61,19 @@ export function getUsageColor(rate: number): Color {
   if (rate >= 0.8) return Color.Red;
   if (rate >= 0.5) return Color.Yellow;
   return Color.Green;
+}
+
+export function getAccountStatusColor(status: string): Color {
+  switch (status) {
+    case "healthy":
+      return Color.Green;
+    case "monitored":
+      return Color.Yellow;
+    case "abusive":
+    case "suspended":
+    case "banned":
+      return Color.Red;
+    default:
+      return Color.SecondaryText;
+  }
 }
